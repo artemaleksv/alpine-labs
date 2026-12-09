@@ -8,7 +8,7 @@
 :root{color-scheme:dark;--bg:#080808;--panel:#101011;--line:#28282a;--ink:#f6f4f2;--muted:#a4a3a9;--silver:#d7dae0;--mint:#a8d3c0;--amber:#efb681;--rose:#e3969e;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;font:15px/1.5 system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg)}button{font:inherit}button:focus-visible,summary:focus-visible{outline:2px solid var(--silver);outline-offset:4px}button{cursor:pointer}.wrap{width:min(1240px,calc(100% - 80px));margin:auto}
 header{border-bottom:1px solid var(--line)}header .wrap{height:71px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:12px;font-weight:750;letter-spacing:.18em;display:flex;align-items:center;gap:12px}.brand svg{width:34px;height:28px}.environment,.eyebrow,.micro,.status,.legend,.clock,.badge{font:11px/1.4 var(--mono);letter-spacing:.10em;text-transform:uppercase}.environment,.eyebrow,.micro,.legend,.clock{color:var(--muted)}.environment{border:1px solid var(--line);padding:7px 10px;border-radius:6px;white-space:nowrap}.hero{position:relative;padding:55px 0 33px;overflow:hidden}.hero>*:not(.contours){position:relative}.contours{position:absolute;right:-123px;top:-34px;width:705px;height:360px;opacity:.62;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 28%,#000 87%,transparent)}
-.kicker{display:flex;align-items:center;gap:9px}.kicker:before{content:'';width:22px;height:1px;background:#8f8f94}h1{font-size:clamp(42px,7vw,87px);line-height:.97;letter-spacing:-.077em;font-weight:610;margin:17px 0 19px}h1 span{color:#babcc2}.hero p{color:var(--muted);max-width:520px;margin:0;font-size:15px}.workspace{padding-bottom:32px}.controls{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px;background:#0e0e0f;border:1px solid var(--line);border-radius:12px;margin-bottom:17px}.scenario,.transport{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.controls .micro{margin:0 8px 0 2px}.controls button{border:1px solid transparent;border-radius:6px;color:var(--muted);background:transparent;padding:7px 11px;font-size:12px;min-height:35px;white-space:nowrap}.controls button:hover{background:#222225;color:var(--ink)}.controls button[aria-pressed=true]{color:var(--ink);background:#272729;border-color:#414145}.transport button{color:var(--ink);border-color:#333336}.controls button:disabled{color:var(--muted);background:transparent;opacity:.55;cursor:default}.status{display:inline-flex;align-items:center;gap:8px;color:var(--mint);white-space:nowrap}.status:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}.status[data-paused=true]{color:var(--amber)}
+.kicker{display:flex;align-items:center;gap:9px}.kicker:before{content:'';width:22px;height:1px;background:#8f8f94}h1{font-size:clamp(42px,7vw,87px);line-height:.97;letter-spacing:-.077em;font-weight:610;margin:17px 0 19px}h1 span{color:#babcc2}.hero p{color:var(--muted);max-width:520px;margin:0;font-size:15px}.workspace{padding-bottom:32px}.controls{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px;background:#0e0e0f;border:1px solid var(--line);border-radius:12px;margin-bottom:17px}.scenario,.transport{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.controls .micro{margin:0 8px 0 2px}.controls button{border:1px solid transparent;border-radius:6px;color:var(--muted);background:transparent;padding:7px 11px;font-size:12px;min-height:35px;white-space:nowrap}.controls button:hover{background:#222225;color:var(--ink)}.controls button[aria-pressed=true]{color:var(--ink);background:#272729;border-color:#414145}.transport button{color:var(--ink);border-color:#333336}.controls button:disabled{color:var(--muted);background:transparent;opacity:.55;cursor:default}.status{display:inline-flex;align-items:center;gap:8px;color:var(--mint);white-space:nowrap}.status:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}.status[data-paused=true]{color:var(--amber)}.replay{display:flex;align-items:center;justify-content:flex-start;gap:8px 16px;flex-wrap:wrap;padding:9px 13px}.replay button{border-color:#333336;color:var(--ink)}.replay small{color:var(--muted)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.panel,.stat{background:linear-gradient(152deg,#151516,#0e0e0f 90%);border:1px solid var(--line);border-radius:12px}.stat{padding:16px 19px}.stat strong{display:block;font-size:clamp(27px,4vw,40px);letter-spacing:-.065em;line-height:1.1;font-weight:550;margin:10px 0 4px;font-variant-numeric:tabular-nums}.stat small{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(285px,1fr);gap:14px;align-items:start}.panel{min-width:0}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 13px}.top h2{font-size:17px;font-weight:590;margin:3px 0 0;letter-spacing:-.025em}.badge{border:1px solid #37373a;border-radius:5px;padding:5px 7px;color:var(--silver);white-space:nowrap}.chart-wrap{padding:0 12px 3px}.chart{display:block;width:100%;height:235px;overflow:visible}.legend{display:flex;gap:15px 19px;flex-wrap:wrap;margin:0;padding:14px 20px 16px;list-style:none;border-top:1px solid var(--line)}.legend i{display:inline-block;width:13px;height:2px;vertical-align:middle;margin-right:7px}.node{display:grid;grid-template-columns:35px 1fr 85px;align-items:center;gap:10px;border-top:1px solid #252527;padding:12px 16px}.node:last-child{border-radius:0 0 12px 12px}.node .glyph{color:var(--muted);font:11px var(--mono);padding:8px 0;text-align:center;background:#1b1b1d;border:1px solid #303033;border-radius:5px}.node strong{font-size:13px;display:block;font-weight:600}.node small{font-size:11px;color:var(--muted);display:block}.node .value{text-align:right;font:12px/1.4 var(--mono);color:var(--silver);white-space:nowrap}.node[data-state=warn] .value{color:var(--amber)}.node[data-state=down] .value{color:var(--rose)}.events{margin-top:14px}.event{display:grid;grid-template-columns:75px minmax(0,1fr) auto;gap:13px;padding:12px 20px;border-top:1px solid var(--line);align-items:start}.event strong{display:block;font-size:13px}.event small{color:var(--muted);font-size:12px}.event .tag{font:10px var(--mono);border:1px solid var(--line);padding:4px 6px;border-radius:4px;text-transform:uppercase}.event[data-kind=warn] .tag{color:var(--amber)}.event[data-kind=ok] .tag{color:var(--mint)}footer{border-top:1px solid var(--line);padding:17px 0 22px;color:var(--muted);font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:15px}footer p{margin:0}summary{cursor:pointer}details p{margin-top:8px;max-width:650px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:850px){.wrap{width:calc(100% - 40px)}.layout{grid-template-columns:1fr}.contours{right:-250px;opacity:.43}.controls{align-items:flex-start;flex-direction:column;gap:10px}.chart{height:205px}}
 @media(max-width:520px){.wrap{width:calc(100% - 28px)}header .wrap{height:61px}.hero{padding:38px 0 26px}.contours{right:-345px;opacity:.38}.hero p{font-size:14px}.kpis{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px 13px}.controls{padding:10px}.scenario{gap:3px}.controls .micro{width:100%;margin:0 0 4px 2px}.controls button{padding:6px 9px}.event{gap:8px;padding:10px 12px;grid-template-columns:56px minmax(0,1fr) auto}.event .clock{letter-spacing:0}footer .wrap{flex-direction:column}.legend{gap:10px;font-size:9px}}
@@ -27,6 +27,7 @@ header{border-bottom:1px solid var(--line)}header .wrap{height:71px;display:flex
 <div class="controls"><div class="scenario" role="group" aria-label="Simulation scenario"><span class="micro">Scenario</span>
 <button data-mode="steady" aria-pressed="true">Steady</button><button data-mode="surge" aria-pressed="false">Write surge</button><button data-mode="jitter" aria-pressed="false">Network jitter</button><button data-mode="outage" aria-pressed="false">Link outage</button></div>
 <div class="transport"><span class="status" id="run-state" data-paused="false" role="status">Running</span><button id="pause">Pause</button><button id="advance" disabled>Advance 5 s</button><button id="reset">Reset</button></div></div>
+<div class="controls replay"><button id="replay" aria-describedby="replay-description">Replay Amsterdam outage</button><small id="replay-description">See 45 seconds of normal traffic, link outage, and recovery.</small></div>
 <div class="kpis">
 <div class="stat"><span class="micro">Worst lag</span><strong id="worst">0.0 s</strong><small>Oldest pending write</small></div>
 <div class="stat"><span class="micro">Pending replay</span><strong id="pending">0</strong><small>Across all three replicas</small></div>
@@ -115,6 +116,7 @@ header{border-bottom:1px solid var(--line)}header .wrap{height:71px;display:flex
   const M=globalThis.ReplicaModel, $=id=>document.getElementById(id);
   const nf=new Intl.NumberFormat('en-US');
   const ADVANCE_MS=5000;
+  const REPLAY='amsterdam-outage';
   const colors=['#d7dae0','#a8d3c0','#efb681'];
   let s=M.create(), paused=false;
   const clock=ms=>{const sec=Math.floor(ms/1000);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')};
@@ -170,6 +172,19 @@ header{border-bottom:1px solid var(--line)}header .wrap{height:71px;display:flex
     $('run-state').dataset.paused=String(paused);
     $('run-state').textContent=paused?'Paused':'Running';
   }
+  function runReplay(){
+    s=M.create();
+    const runUntil=target=>{while(s.t<target)M.step(s)};
+    runUntil(10000);
+    M.setMode(s,'outage');
+    runUntil(20000);
+    M.setMode(s,'steady');
+    runUntil(45000);
+    paused=true;
+    sync();
+    render();
+  }
+  $('replay').addEventListener('click',runReplay);
   buttons.forEach(b=>b.addEventListener('click',()=>{M.setMode(s,b.dataset.mode);sync();render()}));
   $('pause').addEventListener('click',()=>{paused=!paused;sync()});
   $('advance').addEventListener('click',()=>{
@@ -193,7 +208,10 @@ header{border-bottom:1px solid var(--line)}header .wrap{height:71px;display:flex
     }
     $('contours').innerHTML=lines;
   }
-  contours();sync();render();
+  contours();
+  const replayRequested=new URLSearchParams(window.location?.search||'').get('replay')===REPLAY;
+  if(replayRequested)runReplay();
+  else{sync();render()}
   window.addEventListener('resize',chartDraw);
   setInterval(()=>{if(!paused){M.step(s);render()}},M.STEP);
 })();

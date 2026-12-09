@@ -91,7 +91,7 @@ test('replay conserves writes and never moves backward through scenario changes'
   }
 });
 
-test('advance moves time five seconds at a time only while paused',()=>{
+function mountDashboard(search=''){
   const elements=new Map();
   const el=id=>{
     if(!elements.has(id))elements.set(id,{
@@ -108,12 +108,18 @@ test('advance moves time five seconds at a time only while paused',()=>{
   let tick;
   const dashboard=vm.createContext({
     document:{getElementById:el,querySelectorAll:()=>[outage,steady]},
-    window:{addEventListener(){}},
+    window:{location:{search},addEventListener(){}},
+    URLSearchParams,
     setInterval(fn){tick=fn}
   });
   for(const [,script] of markup.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)){
     vm.runInContext(script,dashboard);
   }
+  return {el,outage,steady,tick:()=>tick()};
+}
+
+test('advance moves time five seconds at a time only while paused',()=>{
+  const {el,outage,steady,tick}=mountDashboard();
   assert.equal(el('advance').disabled,true);
   assert.equal(el('elapsed').textContent,'T+00:00');
   el('pause').click();
@@ -140,4 +146,34 @@ test('advance moves time five seconds at a time only while paused',()=>{
   assert.equal(el('elapsed').textContent,'T+00:00');
   assert.equal(el('run-state').textContent,'Running');
   assert.equal(el('advance').disabled,true);
+});
+
+test('the Amsterdam replay link loads a paused, reproducible 45-second run',()=>{
+  const {el,tick}=mountDashboard('?replay=amsterdam-outage');
+  assert.equal(el('elapsed').textContent,'T+00:45');
+  assert.equal(el('run-state').textContent,'Paused');
+  assert.equal(el('peak').textContent,'11.5 s');
+  assert.equal(el('worst').textContent,'1.5 s');
+  assert.match(el('events').innerHTML,/T\+00:32[\s\S]*Amsterdam back under 5s/);
+  assert.equal(el('advance').disabled,false);
+  tick();
+  tick();
+  assert.equal(el('elapsed').textContent,'T+00:45');
+  el('advance').click();
+  assert.equal(el('elapsed').textContent,'T+00:50');
+  el('replay').click();
+  assert.equal(el('elapsed').textContent,'T+00:45');
+  assert.equal(el('peak').textContent,'11.5 s');
+});
+
+test('unrecognized replay values leave the ordinary simulation running',()=>{
+  const {el,tick}=mountDashboard('?replay=unknown');
+  assert.equal(el('run-state').textContent,'Running');
+  assert.equal(el('elapsed').textContent,'T+00:00');
+  tick();
+  tick();
+  assert.equal(el('elapsed').textContent,'T+00:01');
+  el('replay').click();
+  assert.equal(el('run-state').textContent,'Paused');
+  assert.equal(el('elapsed').textContent,'T+00:45');
 });

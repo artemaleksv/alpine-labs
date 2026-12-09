@@ -10,6 +10,8 @@ Open `index.html` in a browser. No install, server, internet connection, or data
 2. Select **Write surge** to exceed replica capacity, **Network jitter** to add variable delivery delay, or **Link outage** to isolate Amsterdam.
 3. Switch back to **Steady** and watch replay queues drain. Use **Pause** to hold the simulation, then **Advance 5 s** to compare snapshots without resuming the clock. **Reset** replays from the same seed.
 
+Use **Replay Amsterdam outage** for a repeatable example. It shows 10 seconds of steady traffic, 10 seconds of outage, and 25 seconds of recovery, then pauses at T+00:45. The replay works offline; add `?replay=amsterdam-outage` to the demo URL to open it directly.
+
 ## Model
 
 The primary accepts writes in 500 ms batches. Each replica receives a copy with an independent delivery delay and replays commits in order, subject to its throughput limit. A link outage stops Amsterdam's replay without stopping primary writes. This is a simplified model; it does not emulate a particular database, networking stack, replication protocol, failover, or data loss.
@@ -21,4 +23,4 @@ The primary accepts writes in 500 ms batches. Each replica receives a copy with 
 
 ## Test
 
-Run `node --test model.test.cjs` from this directory. The tests execute the embedded model and exercise the pause, advance, and reset controls.
+Run `node --test model.test.cjs` from this directory. The tests execute the embedded model and exercise the pause, advance, reset, and replay controls.
