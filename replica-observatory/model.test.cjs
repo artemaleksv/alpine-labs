@@ -42,3 +42,51 @@ test('jitter increases measured lag; reset reproduces the same seeded run',()=>{
   assert.ok(a.peak>baseline.peak);
   assert.equal(JSON.stringify(a),JSON.stringify(b));
 });
+
+test('jitter never allows a later batch to overtake the head of the queue',()=>{
+  const s=M.create();
+  M.setMode(s,'jitter');
+  M.step(s);
+  const r=s.replicas[2], head=r.queue[0];
+  M.setMode(s,'steady');
+  while(s.t+M.STEP<head.ready) M.step(s);
+  assert.ok(r.queue.slice(1).some(batch=>batch.ready<=s.t),
+    'fixture needs at least one later batch that is already deliverable');
+  assert.equal(r.applied,0);
+  assert.strictEqual(r.queue[0],head);
+  assert.equal(r.lag,s.t-head.authored);
+  M.step(s);
+  assert.ok(r.applied>0);
+});
+test('an isolated replica logs one warning and one recovery per 5-second crossing',()=>{
+  const s=run(M.create(),24);
+  const r=s.replicas[2];
+  M.setMode(s,'outage');
+  while(r.lag<5000) M.step(s);
+  assert.equal(r.lag,5000);
+  const warning='Amsterdam exceeded 5s lag', recovery='Amsterdam back under 5s';
+  assert.equal(s.events.filter(e=>e.title===warning).length,1);
+  run(s,12);
+  assert.equal(s.events.filter(e=>e.title===warning).length,1);
+  M.setMode(s,'steady');
+  run(s,90);
+  assert.ok(r.lag<5000);
+  assert.equal(s.events.filter(e=>e.title===recovery).length,1);
+});
+test('replay conserves writes and never moves backward through scenario changes',()=>{
+  const s=M.create(271);
+  for(const [mode,steps] of [['steady',32],['surge',42],['jitter',38],['outage',45],['steady',420]]){
+    M.setMode(s,mode);
+    for(let n=0;n<steps;n++){
+      const previous=s.replicas.map(r=>r.applied);
+      M.step(s);
+      for(const [i,r] of s.replicas.entries()){
+        assert.ok(r.applied>=previous[i]);
+        assert.ok(r.applied<=s.lsn);
+        assert.equal(pending(s,r),r.queue.reduce((total,batch)=>total+batch.left,0));
+        assert.ok(r.applied-previous[i]<=Math.floor(r.cap*M.STEP/1000));
+        assert.ok(r.queue.every((q,j)=>!j||r.queue[j-1].authored<q.authored));
+      }
+    }
+  }
+});
