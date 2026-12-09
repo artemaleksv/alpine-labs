@@ -1,0 +1,24 @@
+# Replica Observatory
+
+An offline, dependency-free simulator for asynchronous database replication. Built as the first Alpine Labs experiment.
+
+Open `index.html` in a browser. No install, server, internet connection, or database required.
+
+## Run an experiment
+
+1. Start in **Steady** and watch all three replicas settle.
+2. Select **Write surge** to exceed replica capacity, **Network jitter** to add variable delivery delay, or **Link outage** to isolate Amsterdam.
+3. Switch back to **Steady** and watch replay queues drain. Use **Pause** to inspect a moment, or **Reset** to replay from the same seed.
+
+## Model
+
+The primary accepts writes in 500 ms batches. Each replica receives a copy with an independent delivery delay and replays commits in order, subject to its throughput limit. A link outage stops Amsterdam's replay without stopping primary writes. This is a simplified model; it does not emulate a particular database, networking stack, replication protocol, failover, or data loss.
+
+- **Lag:** simulated age of the oldest unapplied write, not network round-trip latency.
+- **Pending replay:** total outstanding writes across the replicas; a write pending on more than one replica is counted once per replica.
+- **Primary rate:** writes generated per second, calculated from the latest half-second.
+- **Peak lag:** maximum measured since reset.
+
+## Test
+
+Run `node --test model.test.cjs` from this directory. The tests execute the same model embedded in the offline dashboard.
