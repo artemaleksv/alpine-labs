@@ -1,0 +1,36 @@
+# Replica Model
+
+Run the Replica Observatory's deterministic simulation in Node.js without loading the browser dashboard. It models writes and asynchronous replay across three replicas. No database connection or runtime dependency is required.
+
+## Install
+
+Add the scoped registry to your project's `.npmrc`:
+
+```ini
+@artemaleksv:registry=https://npm.pkg.github.com
+```
+
+Authenticate with a token permitted to read the package, then run:
+
+```sh
+npm install @artemaleksv/replica-model
+```
+
+## Simulate an outage
+
+```js
+import { createSimulation, setScenario, stepSimulation } from '@artemaleksv/replica-model';
+
+const simulation = createSimulation(81);
+setScenario(simulation, 'outage');
+
+for (let tick = 0; tick < 24; tick++) {
+  stepSimulation(simulation);
+}
+
+console.log(simulation.replicas.map(({ id, lag }) => ({ id, lagMs: lag })));
+```
+
+`stepSimulation` advances the state by `STEP_MS` (500 ms) and mutates it in place. `setScenario` accepts `steady`, `surge`, `jitter`, or `outage`. The same seed and scenario changes reproduce the same run.
+
+The browser dashboard remains the model's source of truth; the package build extracts it without requiring a DOM.
