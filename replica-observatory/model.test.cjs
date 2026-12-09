@@ -90,3 +90,54 @@ test('replay conserves writes and never moves backward through scenario changes'
     }
   }
 });
+
+test('advance moves time five seconds at a time only while paused',()=>{
+  const elements=new Map();
+  const el=id=>{
+    if(!elements.has(id))elements.set(id,{
+      dataset:{},clientWidth:700,clientHeight:180,disabled:false,
+      listeners:{},setAttribute(){},
+      addEventListener(name,callback){this.listeners[name]=callback},
+      click(){if(!this.disabled)this.listeners.click()}
+    });
+    return elements.get(id);
+  };
+  const outage=el('outage'), steady=el('steady');
+  outage.dataset.mode='outage';
+  steady.dataset.mode='steady';
+  let tick;
+  const dashboard=vm.createContext({
+    document:{getElementById:el,querySelectorAll:()=>[outage,steady]},
+    window:{addEventListener(){}},
+    setInterval(fn){tick=fn}
+  });
+  for(const [,script] of markup.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)){
+    vm.runInContext(script,dashboard);
+  }
+  assert.equal(el('advance').disabled,true);
+  assert.equal(el('elapsed').textContent,'T+00:00');
+  el('pause').click();
+  assert.equal(el('advance').disabled,false);
+  outage.click();
+  assert.match(el('nodes').innerHTML,/Offline/);
+  el('advance').click();
+  el('advance').click();
+  assert.equal(el('elapsed').textContent,'T+00:10');
+  tick();
+  tick();
+  assert.equal(el('elapsed').textContent,'T+00:10');
+  assert.equal(el('run-state').textContent,'Paused');
+  steady.click();
+  assert.doesNotMatch(el('nodes').innerHTML,/Offline/);
+  el('advance').click();
+  assert.equal(el('elapsed').textContent,'T+00:15');
+  el('pause').click();
+  assert.equal(el('advance').disabled,true);
+  tick();
+  tick();
+  assert.equal(el('elapsed').textContent,'T+00:16');
+  el('reset').click();
+  assert.equal(el('elapsed').textContent,'T+00:00');
+  assert.equal(el('run-state').textContent,'Running');
+  assert.equal(el('advance').disabled,true);
+});

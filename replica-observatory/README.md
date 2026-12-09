@@ -8,7 +8,7 @@ Open `index.html` in a browser. No install, server, internet connection, or data
 
 1. Start in **Steady** and watch all three replicas settle.
 2. Select **Write surge** to exceed replica capacity, **Network jitter** to add variable delivery delay, or **Link outage** to isolate Amsterdam.
-3. Switch back to **Steady** and watch replay queues drain. Use **Pause** to inspect a moment, or **Reset** to replay from the same seed.
+3. Switch back to **Steady** and watch replay queues drain. Use **Pause** to hold the simulation, then **Advance 5 s** to compare snapshots without resuming the clock. **Reset** replays from the same seed.
 
 ## Model
 
@@ -21,4 +21,4 @@ The primary accepts writes in 500 ms batches. Each replica receives a copy with 
 
 ## Test
 
-Run `node --test model.test.cjs` from this directory. The tests execute the same model embedded in the offline dashboard.
+Run `node --test model.test.cjs` from this directory. The tests execute the embedded model and exercise the pause, advance, and reset controls.
