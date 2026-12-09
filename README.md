@@ -2,6 +2,8 @@
 
 Small, runnable experiments in PostgreSQL replication, distributed systems, and developer tooling.
 
+[**Try the demo →**](https://artemaleksv.github.io/alpine-labs/replica-observatory/)
+
 ## See replication lag build and recover
 
 ![A simulated Amsterdam replica stops replaying during a link outage, then catches up after the link is restored. Zurich and Frankfurt stay near their usual lag.](https://github.com/artemaleksv/alpine-labs/raw/refs/heads/main/assets/replica-outage.svg)
