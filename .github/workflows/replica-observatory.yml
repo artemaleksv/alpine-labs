@@ -1,4 +1,4 @@
-name: Replica Observatory tests
+name: Alpine Labs tests
 
 on:
   pull_request:
@@ -24,3 +24,5 @@ jobs:
           node-version: '24'
       - name: Run model tests
         run: node --test replica-observatory/model.test.cjs
+      - name: Run PG LSN tests
+        run: npm --prefix packages/pg-lsn test
