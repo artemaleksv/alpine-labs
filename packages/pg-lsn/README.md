@@ -1,0 +1,20 @@
+# PG LSN
+
+Work with [PostgreSQL WAL positions](https://www.postgresql.org/docs/current/datatype-pg-lsn.html) in Node.js without converting them to `Number`. The package does not connect to a database and has no runtime dependencies.
+
+## Install
+
+Map `@artemaleksv` to `https://npm.pkg.github.com` in your npm configuration, authenticate with an account allowed to read the package, and run `npm install @artemaleksv/pg-lsn`.
+
+```js
+import { compareLsn, diffLsn, formatLsn, parseLsn } from '@artemaleksv/pg-lsn';
+
+const primary = parseLsn('200000/1');
+const replica = parseLsn('200000/0');
+
+compareLsn(primary, replica); // 1
+diffLsn(primary, replica);    // 1n
+formatLsn(primary);           // '200000/1'
+```
+
+`diffLsn(left, right)` returns a signed byte difference. Compare positions from the same WAL stream; this package does not track PostgreSQL timelines or calculate elapsed replication time. Convert a returned bigint to a decimal string before including it in JSON.

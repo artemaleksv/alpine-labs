@@ -1,0 +1,32 @@
+{
+  "name": "@artemaleksv/pg-lsn",
+  "version": "0.1.0",
+  "description": "Parse, compare, and subtract PostgreSQL WAL positions without losing integer precision.",
+  "type": "module",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test index.test.js"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/artemaleksv/alpine-labs.git",
+    "directory": "packages/pg-lsn"
+  },
+  "license": "UNLICENSED"
+}
