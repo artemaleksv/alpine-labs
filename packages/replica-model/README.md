@@ -44,3 +44,13 @@ npm --prefix packages/replica-model test
 ```
 
 This builds the package and tests its public exports, state parity with the browser model across four seeds, outage recovery, and independent simulation state. No external dependencies or database are needed.
+
+## Publishing
+
+The release workflow checks the authenticated GitHub Packages version list before publishing the tested tarball. Existing versions are skipped, including on manual reruns. Registry lookup errors stop the workflow rather than allowing a publish. This guard assumes the package already exists; a new registry package requires a separate initial release.
+
+To test the release decision without contacting the registry:
+
+```sh
+node --test packages/replica-model/release-check.test.mjs
+```

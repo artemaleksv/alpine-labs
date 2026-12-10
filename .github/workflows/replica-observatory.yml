@@ -26,5 +26,7 @@ jobs:
         run: node --test replica-observatory/model.test.cjs
       - name: Run Replica Model package tests
         run: npm --prefix packages/replica-model test
+      - name: Run Replica Model release guard tests
+        run: node --test packages/replica-model/release-check.test.mjs
       - name: Run PG LSN tests
         run: npm --prefix packages/pg-lsn test
