@@ -24,5 +24,7 @@ jobs:
           node-version: '24'
       - name: Run model tests
         run: node --test replica-observatory/model.test.cjs
+      - name: Run Replica Model package tests
+        run: npm --prefix packages/replica-model test
       - name: Run PG LSN tests
         run: npm --prefix packages/pg-lsn test

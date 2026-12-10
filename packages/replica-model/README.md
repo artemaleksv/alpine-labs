@@ -34,3 +34,13 @@ console.log(simulation.replicas.map(({ id, lag }) => ({ id, lagMs: lag })));
 `stepSimulation` advances the state by `STEP_MS` (500 ms) and mutates it in place. `setScenario` accepts `steady`, `surge`, `jitter`, or `outage`. The same seed and scenario changes reproduce the same run.
 
 The browser dashboard remains the model's source of truth; the package build extracts it without requiring a DOM.
+
+## Development tests
+
+From the repository root, run:
+
+```sh
+npm --prefix packages/replica-model test
+```
+
+This builds the package and tests its public exports, state parity with the browser model across four seeds, outage recovery, and independent simulation state. No external dependencies or database are needed.
