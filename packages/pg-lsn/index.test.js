@@ -32,3 +32,33 @@ test('rejects bigint values outside the unsigned range', () => {
   assert.throws(() => formatLsn(-1n), RangeError);
   assert.throws(() => diffLsn(2n ** 64n, 0n), RangeError);
 });
+
+test('round trips deterministic positions across the full unsigned 64-bit range', () => {
+  const mask = (1n << 64n) - 1n;
+  let state = 0x123456789abcdef0n;
+  for (let i = 0; i < 1024; i++) {
+    state = (state * 6364136223846793005n + 1442695040888963407n) & mask;
+    const text = formatLsn(state);
+    assert.match(text, /^[0-9A-F]{1,8}\/[0-9A-F]{1,8}$/);
+    assert.equal(parseLsn(text), state);
+    assert.equal(compareLsn(text, state), 0);
+    if (state < mask) {
+      const next = formatLsn(state + 1n);
+      assert.equal(compareLsn(next, text), 1);
+      assert.equal(diffLsn(next, text), 1n);
+      assert.equal(diffLsn(text, next), -1n);
+    }
+  }
+});
+
+test('preserves ordering and exact differences at selected high-word rollovers', () => {
+  for (const high of [1n, 2n, 0x200000n, 0x80000000n, 0xffffffffn]) {
+    const boundary = high << 32n;
+    const before = formatLsn(boundary - 1n);
+    const after = formatLsn(boundary + 1n);
+    assert.equal(compareLsn(before, boundary), -1);
+    assert.equal(compareLsn(boundary, after), -1);
+    assert.equal(diffLsn(after, before), 2n);
+    assert.equal(diffLsn(before, after), -2n);
+  }
+});
