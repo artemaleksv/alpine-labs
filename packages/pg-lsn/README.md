@@ -18,3 +18,13 @@ formatLsn(primary);           // '200000/1'
 ```
 
 `diffLsn(left, right)` returns a signed byte difference. Compare positions from the same WAL stream; this package does not track PostgreSQL timelines or calculate elapsed replication time. Convert a returned bigint to a decimal string before including it in JSON.
+
+## Publishing
+
+The release workflow reuses the Replica Model release guard with the explicit `pg-lsn` target. It skips versions already listed in the authenticated registry and stops on lookup errors. The package must already exist in the registry.
+
+Run the release guard tests without network access:
+
+```sh
+node --test packages/replica-model/release-check.test.mjs packages/pg-lsn/release-check.test.mjs
+```

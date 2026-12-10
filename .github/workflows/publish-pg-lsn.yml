@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: publish-pg-lsn
+  cancel-in-progress: false
+
 jobs:
   publish:
     if: github.ref == 'refs/heads/main'
@@ -30,8 +34,18 @@ jobs:
       - name: Test LSN arithmetic and package
         run: |
           npm --prefix packages/pg-lsn test
+          node --test packages/replica-model/release-check.test.mjs packages/pg-lsn/release-check.test.mjs
           bash packages/pg-lsn/check-package.sh "$RUNNER_TEMP/packages"
+      - name: Check published versions
+        id: release
+        run: node packages/replica-model/release-check.mjs pg-lsn >> "$GITHUB_OUTPUT"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Skip existing version
+        if: steps.release.outputs.publish == 'false'
+        run: echo 'This version is already published; no release needed.'
       - name: Publish the tested tarball
+        if: steps.release.outputs.publish == 'true'
         run: npm publish "$RUNNER_TEMP"/packages/*.tgz --registry https://npm.pkg.github.com
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
