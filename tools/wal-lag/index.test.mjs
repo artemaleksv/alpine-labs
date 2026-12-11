@@ -79,3 +79,16 @@ test('invalid replica sets fail atomically without partial measurements', () => 
     assert.match(child.stderr, /^wal-lag:/);
   }
 });
+
+ test('JSON stdin supports exact thresholds and rejects numeric byte limits', () => {
+  const input = { primary: '1/0', replicas: [{name: 'fra', lsn: '0/FFFFFFFF'}], maxBytes: '0' };
+  const runJson = (value) => spawnSync(process.execPath, [cli, '--json'], {input: JSON.stringify(value), encoding: 'utf8', timeout: 10000});
+  const valid = runJson(input);
+  assert.equal(valid.status, 1);
+  assert.equal(JSON.parse(valid.stdout).replicas[0].lagBytes, '1');
+  for (const invalid of [{...input, maxBytes: 0}, {...input, replicas: []}, {...input, replicas: [{name:'a=b', lsn:'0/0'}]}]) {
+    const child = runJson(invalid);
+    assert.equal(child.status, 2);
+    assert.equal(child.stdout, '');
+  }
+});
