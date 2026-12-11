@@ -19,11 +19,16 @@ Small, runnable experiments in PostgreSQL replication, distributed systems, and 
 | [`@artemaleksv/replica-model`](https://github.com/artemaleksv/alpine-labs/pkgs/npm/replica-model) | Run the same deterministic simulation from Node.js. |
 | [`@artemaleksv/pg-lsn`](https://github.com/artemaleksv/alpine-labs/pkgs/npm/pg-lsn) | Parse, compare, and subtract PostgreSQL WAL positions without losing 64-bit precision. |
 
+## Developer tools
+
+**[WAL Lag](tools/wal-lag/README.md)** is a local command-line tool for exact PostgreSQL replication byte lag measurements and threshold checks.
+
 ## Run the tests
 
 ```sh
 node --test replica-observatory/model.test.cjs
 npm --prefix packages/pg-lsn test
+node --test tools/wal-lag/index.test.mjs
 ```
 
 Alpine Labs is a personal engineering workspace, separate from the Montreux Alpine production site.
