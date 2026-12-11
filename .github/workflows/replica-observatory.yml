@@ -30,6 +30,8 @@ jobs:
         run: node --test packages/replica-model/release-check.test.mjs packages/pg-lsn/release-check.test.mjs
       - name: Run PG LSN tests
         run: npm --prefix packages/pg-lsn test
+      - name: Run WAL Lag CLI tests
+        run: node --test tools/wal-lag/index.test.mjs
       - name: Verify installed Replica Model tarball
         run: bash packages/replica-model/check-package.sh "$RUNNER_TEMP/replica-model"
       - name: Verify installed PG LSN tarball
