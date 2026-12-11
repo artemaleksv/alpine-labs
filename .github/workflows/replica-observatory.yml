@@ -30,3 +30,7 @@ jobs:
         run: node --test packages/replica-model/release-check.test.mjs packages/pg-lsn/release-check.test.mjs
       - name: Run PG LSN tests
         run: npm --prefix packages/pg-lsn test
+      - name: Verify installed Replica Model tarball
+        run: bash packages/replica-model/check-package.sh "$RUNNER_TEMP/replica-model"
+      - name: Verify installed PG LSN tarball
+        run: bash packages/pg-lsn/check-package.sh "$RUNNER_TEMP/pg-lsn"
