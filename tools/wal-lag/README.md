@@ -37,3 +37,13 @@ node --test tools/wal-lag/index.test.mjs
 ```
 
 Tests cover the 64-bit range, WAL word boundaries, threshold exit codes and invalid input.
+
+## JSON input
+
+Pipe a JSON object into `node tools/wal-lag/index.mjs --json`. Supply a primary LSN, a nonempty array of replica objects and optionally a decimal-string threshold.
+
+```sh
+printf '%s' '{"primary":"1/0","replicas":[{"name":"fra","lsn":"0/FFFFFFFF"}],"maxBytes":"1"}' | node tools/wal-lag/index.mjs --json
+```
+
+Output and exit codes match the multiple-replica mode. Numeric thresholds are rejected to avoid precision loss.

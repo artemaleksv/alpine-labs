@@ -1,7 +1,23 @@
 import { parseLsn, formatLsn, diffLsn } from '../../packages/pg-lsn/index.js';
 
-const usage = 'Usage: node tools/wal-lag/index.mjs <primary-lsn> <replay-lsn> [--max-bytes <integer>]\n       node tools/wal-lag/index.mjs <primary-lsn> --replica <name=lsn> [--replica <name=lsn> ...] [--max-bytes <integer>]';
+const usage = 'Usage: node tools/wal-lag/index.mjs --json\n       node tools/wal-lag/index.mjs <primary-lsn> <replay-lsn> [--max-bytes <integer>]\n       node tools/wal-lag/index.mjs <primary-lsn> --replica <name=lsn> [--replica <name=lsn> ...] [--max-bytes <integer>]';
+import { readFileSync } from 'node:fs';
 const args = process.argv.slice(2);
+
+function jsonArgs() {
+  const input = JSON.parse(readFileSync(0, 'utf8'));
+  if (!input || typeof input !== 'object' || Array.isArray(input) || typeof input.primary !== 'string' || !Array.isArray(input.replicas) || input.replicas.length === 0) throw new Error('Expected primary and a nonempty replicas array.');
+  const options = [input.primary];
+  for (const sample of input.replicas) {
+    if (!sample || typeof sample.name !== 'string' || typeof sample.lsn !== 'string' || sample.name.includes('=')) throw new Error('Expected replica name and lsn strings.');
+    options.push('--replica', `${sample.name}=${sample.lsn}`);
+  }
+  if (input.maxBytes !== undefined) {
+    if (typeof input.maxBytes !== 'string') throw new Error('maxBytes must be a decimal string.');
+    options.push('--max-bytes', input.maxBytes);
+  }
+  return options;
+}
 
 function parseLimit(text) {
   if (!/^[0-9]{1,20}(?![\s\S])/.test(text) || BigInt(text) > (1n << 64n) - 1n) {
@@ -67,7 +83,7 @@ if (args.length === 1 && args[0] === '--help') {
   console.log(usage);
 } else {
   try {
-    const result = args[1] === '--replica' ? multiple(args) : single(args, args.length);
+    const result = args.length === 1 && args[0] === '--json' ? multiple(jsonArgs()) : args[1] === '--replica' ? multiple(args) : single(args, args.length);
     console.log(JSON.stringify(result));
     process.exitCode = result.status === 'exceeded' ? 1 : 0;
   } catch (error) {
