@@ -44,3 +44,38 @@ test('help is successful and does not emit a measurement', () => {
   assert.match(child.stdout, /^Usage:/);
   assert.equal(child.stderr, '');
 });
+
+test('multiple replicas are ranked by exact lag, preserving input order for ties', () => {
+  const data = result(['FFFFFFFF/FFFFFFFF', '--replica', 'near=FFFFFFFF/FFFFFFFE', '--replica', 'far=0/0', '--replica', 'next=0/1', '--replica', 'tie=0/0'], 0);
+  assert.equal(data.status, 'measured');
+  assert.equal(data.maxBytes, null);
+  assert.equal(data.exceededCount, 0);
+  assert.deepEqual(data.replicas.map(({ name, lagBytes }) => [name, lagBytes]), [
+    ['far', '18446744073709551615'], ['tie', '18446744073709551615'], ['next', '18446744073709551614'], ['near', '1'],
+  ]);
+});
+
+test('multiple replicas use the inclusive threshold and aggregate exit status', () => {
+  const args = ['1/0', '--replica', 'zrh=1/0', '--replica', 'fra=0/FFFFFFFE', '--replica', 'ams=0/FFFFFFFF'];
+  const data = result([...args, '--max-bytes', '1'], 1);
+  assert.equal(data.exceededCount, 1);
+  assert.deepEqual(data.replicas.map(({ name, status }) => [name, status]), [
+    ['fra', 'exceeded'], ['ams', 'within-limit'], ['zrh', 'within-limit'],
+  ]);
+  assert.equal(result([...args, '--max-bytes', '2'], 0).status, 'within-limit');
+});
+
+test('invalid replica sets fail atomically without partial measurements', () => {
+  for (const options of [
+    ['--replica'], ['--replica', '=0/0'], ['--replica', 'bad name=0/0'],
+    ['--replica', 'a=1/0', '--replica', 'a=0/0'], ['--replica', 'a=1/1'],
+    ['--replica', 'a=1/0', '--replica', 'b=bad'], ['--replica', 'a=0/0', '--max-bytes', '-1'],
+    ['--replica', 'a=0/0', '--max-bytes', '1', '--replica', 'b=0/0'],
+    ['--replica', 'a=0/0', '--max-bytes', '1', '--max-bytes', '2'],
+  ]) {
+    const child = run('1/0', ...options);
+    assert.equal(child.status, 2);
+    assert.equal(child.stdout, '');
+    assert.match(child.stderr, /^wal-lag:/);
+  }
+});
