@@ -28,3 +28,13 @@ Run the release guard tests without network access:
 ```sh
 node --test packages/replica-model/release-check.test.mjs packages/pg-lsn/release-check.test.mjs
 ```
+
+## TypeScript contract
+
+The CI compiles a strict NodeNext consumer against the installed tarball, checking exact exported types and rejected inputs. TypeScript is a test-only tool, not a runtime dependency. To run the check from the repository root with TypeScript 5.8.3 on your PATH:
+
+```sh
+out=$(mktemp -d)
+bash packages/pg-lsn/check-package.sh "$out"
+bash packages/pg-lsn/check-types.sh "$out"/*.tgz
+```

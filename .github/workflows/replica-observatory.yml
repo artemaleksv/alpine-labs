@@ -34,3 +34,5 @@ jobs:
         run: bash packages/replica-model/check-package.sh "$RUNNER_TEMP/replica-model"
       - name: Verify installed PG LSN tarball
         run: bash packages/pg-lsn/check-package.sh "$RUNNER_TEMP/pg-lsn"
+      - name: Verify PG LSN TypeScript contract
+        run: npm exec --yes --package=typescript@5.8.3 -- bash packages/pg-lsn/check-types.sh "$RUNNER_TEMP"/pg-lsn/*.tgz
