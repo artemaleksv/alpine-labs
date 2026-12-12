@@ -1,0 +1,7 @@
+import {parseLsn,formatLsn,diffLsn} from '../packages/pg-lsn/index.js';
+const $=id=>document.getElementById(id);
+let result;
+function calculate(){try{const primary=parseLsn($('primary').value.trim()),replica=parseLsn($('replica').value.trim()),delta=diffLsn(primary,replica);result={primary:formatLsn(primary),replica:formatLsn(replica),distanceBytes:delta.toString()};$('distance').textContent=delta.toLocaleString('en-US')+' bytes';$('status').textContent=delta<0n?'Replica is ahead of primary':delta===0n?'Positions match':'Replica is behind primary';$('hex').textContent=result.primary+' / '+result.replica;$('export').disabled=false;}catch(e){result=null;$('distance').textContent='Invalid LSN';$('status').textContent=e.message;$('hex').textContent='';$('export').disabled=true;}}
+$('form').addEventListener('submit',e=>{e.preventDefault();calculate();});
+$('form').addEventListener('input',()=>{$('export').disabled=true;result=null;$('distance').textContent='—';$('status').textContent='Calculate to update results';$('hex').textContent='';});
+$('export').addEventListener('click',()=>{if(!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='wal-distance.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});calculate();
