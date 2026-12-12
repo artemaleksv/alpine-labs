@@ -1,0 +1,23 @@
+name: WAL Inspector tests
+on:
+  push:
+    paths:
+      - 'wal-inspector/**'
+      - 'packages/pg-lsn/**'
+      - '.github/workflows/wal-inspector.yml'
+  pull_request:
+    paths:
+      - 'wal-inspector/**'
+      - 'packages/pg-lsn/**'
+      - '.github/workflows/wal-inspector.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test wal-inspector/segments.test.mjs
