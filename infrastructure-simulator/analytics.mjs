@@ -7,44 +7,51 @@ export function createTrafficMetrics(serverIds, maxSamples = MAX_SAMPLES) {
   let routed = 0;
   let completed = 0;
   let events = 0;
-  const counts = Object.fromEntries(serverIds.map(id => [id, 0]));
+  const counts = new Map(serverIds.map(id => [id, 0]));
   let history = [];
-  const snapshot = (nodes) => {
+  const snapshot = (nodes, nextRouted, nextCompleted, nextEvents) => {
     if (!Array.isArray(nodes) || nodes.length !== serverIds.length) throw new RangeError('Invalid nodes');
     const unique = new Set();
     let active = 0;
     for (const node of nodes) {
-      if (!(node.id in counts) || unique.has(node.id) || !Number.isSafeInteger(node.connections) || node.connections < 0) throw new RangeError('Invalid node');
+      if (!node || !counts.has(node.id) || unique.has(node.id) || !Number.isSafeInteger(node.connections) || node.connections < 0) throw new RangeError('Invalid node');
       unique.add(node.id);
       active += node.connections;
+      if (!Number.isSafeInteger(active)) throw new RangeError('Active count exceeds safe integer range');
     }
-    if (!Number.isSafeInteger(active)) throw new RangeError('Active count exceeds safe integer range');
-    const sample = Object.freeze({step:events, active, routed, completed});
+    return Object.freeze({step: nextEvents, active, routed: nextRouted, completed: nextCompleted});
+  };
+  const commit = (nodes, nextRouted, nextCompleted, nextEvents, nextCounts) => {
+    const sample = snapshot(nodes, nextRouted, nextCompleted, nextEvents);
+    routed = nextRouted;
+    completed = nextCompleted;
+    events = nextEvents;
+    if (nextCounts) {
+      for (const [id, value] of nextCounts) counts.set(id, value);
+    }
     history = [...history, sample].slice(-maxSamples);
     return sample;
   };
   const route = (id, nodes) => {
-    if (!Object.hasOwn(counts, id)) throw new RangeError('Unknown server');
-    routed++;
-    counts[id]++;
-    events++;
-    return snapshot(nodes);
+    if (!counts.has(id)) throw new RangeError('Unknown server');
+    if (!Number.isSafeInteger(routed + 1) || !Number.isSafeInteger(events + 1) || !Number.isSafeInteger(counts.get(id) + 1)) throw new RangeError('Counter exceeds safe integer range');
+    return commit(nodes, routed + 1, completed, events + 1, [[id, counts.get(id) + 1]]);
   };
   const complete = (count, nodes) => {
     if (!Number.isSafeInteger(count) || count < 0) throw new RangeError('Invalid completion count');
-    completed += count;
-    events++;
-    return snapshot(nodes);
+    if (!Number.isSafeInteger(completed + count) || !Number.isSafeInteger(events + 1)) throw new RangeError('Counter exceeds safe integer range');
+    return commit(nodes, routed, completed + count, events + 1);
   };
   const reset = (nodes) => {
+    const sample = snapshot(nodes, 0, 0, 0);
     routed = 0;
     completed = 0;
     events = 0;
-    for (const id of serverIds) counts[id] = 0;
-    history = [];
-    return snapshot(nodes);
+    for (const id of serverIds) counts.set(id, 0);
+    history = [sample];
+    return sample;
   };
-  const read = () => ({routed, completed, distribution: serverIds.map(id => ({id, value: counts[id]})), history: history.slice()});
+  const read = () => ({routed, completed, distribution: serverIds.map(id => ({id, value: counts.get(id)})), history: history.slice()});
   return {route, complete, reset, read};
 }
 
