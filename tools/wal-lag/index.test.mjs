@@ -92,3 +92,37 @@ test('invalid replica sets fail atomically without partial measurements', () => 
     assert.equal(child.stdout, '');
   }
 });
+
+
+test('accepts JSON stdin at the 1 MiB byte limit', () => {
+  const sample = JSON.stringify({ primary: '1/0', replicas: [{ name: 'fra', lsn: '0/FFFFFFFF' }] });
+  const limit = 1024 * 1024;
+  const child = spawnSync(process.execPath, [cli, '--json'], {
+    input: sample + ' '.repeat(limit - Buffer.byteLength(sample)), encoding: 'utf8', timeout: 10000,
+  });
+  assert.equal(child.status, 0, child.stderr);
+  assert.equal(JSON.parse(child.stdout).replicas[0].lagBytes, '1');
+});
+
+test('rejects JSON stdin larger than 1 MiB before parsing', () => {
+  const sample = JSON.stringify({ primary: '1/0', replicas: [{ name: 'fra', lsn: '0/FFFFFFFF' }] });
+  const limit = 1024 * 1024;
+  for (const input of [
+    sample + ' '.repeat(limit + 1 - Buffer.byteLength(sample)),
+    sample + ' '.repeat(limit - Buffer.byteLength(sample)) + 'é',
+  ]) {
+    const child = spawnSync(process.execPath, [cli, '--json'], { input, encoding: 'utf8', timeout: 10000 });
+    assert.equal(child.status, 2, child.stderr);
+    assert.equal(child.stdout, '');
+    assert.match(child.stderr, /1 MiB limit/);
+  }
+});
+
+test('rejects malformed UTF-8 JSON without partial output', () => {
+  const child = spawnSync(process.execPath, [cli, '--json'], {
+    input: Buffer.from([0xff]), encoding: 'utf8', timeout: 10000,
+  });
+  assert.equal(child.status, 2);
+  assert.equal(child.stdout, '');
+  assert.match(child.stderr, /^wal-lag:/);
+});
