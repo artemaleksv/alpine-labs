@@ -12,7 +12,7 @@ header{border-bottom:1px solid var(--line)}header .wrap{height:71px;display:flex
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.panel,.stat{background:linear-gradient(152deg,#151516,#0e0e0f 90%);border:1px solid var(--line);border-radius:12px}.stat{padding:16px 19px}.stat strong{display:block;font-size:clamp(27px,4vw,40px);letter-spacing:-.065em;line-height:1.1;font-weight:550;margin:10px 0 4px;font-variant-numeric:tabular-nums}.stat small{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(285px,1fr);gap:14px;align-items:start}.panel{min-width:0}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 13px}.top h2{font-size:17px;font-weight:590;margin:3px 0 0;letter-spacing:-.025em}.badge{border:1px solid #37373a;border-radius:5px;padding:5px 7px;color:var(--silver);white-space:nowrap}.chart-wrap{padding:0 12px 3px}.chart{display:block;width:100%;height:235px;overflow:visible}.legend{display:flex;gap:15px 19px;flex-wrap:wrap;margin:0;padding:14px 20px 16px;list-style:none;border-top:1px solid var(--line)}.legend i{display:inline-block;width:16px;height:3px;border-radius:3px;vertical-align:middle;margin-right:7px}.node{display:grid;grid-template-columns:35px 1fr 85px;align-items:center;gap:10px;border-top:1px solid #252527;padding:12px 16px}.node:last-child{border-radius:0 0 12px 12px}.node .glyph{color:var(--muted);font:11px var(--mono);padding:8px 0;text-align:center;background:#1b1b1d;border:1px solid #303033;border-radius:5px}.node strong{font-size:13px;display:block;font-weight:600}.node small{font-size:11px;color:var(--muted);display:block}.node .value{text-align:right;font:12px/1.4 var(--mono);color:var(--silver);white-space:nowrap}.node[data-state=warn] .value{color:var(--amber)}.node[data-state=down] .value{color:var(--rose)}.events{margin-top:14px}.event{display:grid;grid-template-columns:75px minmax(0,1fr) auto;gap:13px;padding:12px 20px;border-top:1px solid var(--line);align-items:start}.event strong{display:block;font-size:13px}.event small{color:var(--muted);font-size:12px}.event .tag{font:10px var(--mono);border:1px solid var(--line);padding:4px 6px;border-radius:4px;text-transform:uppercase}.event[data-kind=warn] .tag{color:var(--amber)}.event[data-kind=ok] .tag{color:var(--mint)}footer{border-top:1px solid var(--line);padding:17px 0 22px;color:var(--muted);font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:15px}footer p{margin:0}summary{cursor:pointer}details p{margin-top:8px;max-width:650px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:850px){.wrap{width:calc(100% - 40px)}.layout{grid-template-columns:1fr}.contours{right:-250px;opacity:.43}.controls{align-items:flex-start;flex-direction:column;gap:10px}.chart{height:205px}}
 @media(max-width:520px){.wrap{width:calc(100% - 28px)}header .wrap{height:61px}.hero{padding:38px 0 26px}.contours{right:-345px;opacity:.38}.hero p{font-size:14px}.kpis{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px 13px}.controls{padding:10px}.scenario{gap:3px}.controls .micro{width:100%;margin:0 0 4px 2px}.controls button{padding:6px 9px}.event{gap:8px;padding:10px 12px;grid-template-columns:56px minmax(0,1fr) auto}.event .clock{letter-spacing:0}footer .wrap{flex-direction:column}.legend{gap:10px;font-size:9px}}
-</style>
+.topology-map{padding:8px 14px 16px}.topology-map svg{display:block;width:100%;height:auto}.topology-map button{background:#111;border:1px solid #343434;border-radius:8px;color:var(--ink);padding:7px 9px;font:11px var(--mono)}.topology-map button[aria-pressed=true]{border-color:#739cff;color:#a8c0ff}.topology-controls{display:flex;gap:6px;flex-wrap:wrap}.topology-detail{min-height:48px;color:var(--muted);font:12px/1.5 var(--mono);margin:10px 0 0}.topology-link{fill:none;stroke-width:2.5;stroke-linecap:round}.topology-packet{fill:currentColor}.topology-rack{stroke-width:1.2}.topology-map svg text{font:10px var(--mono);fill:var(--muted)}.topology-map svg .rack-label{fill:var(--ink);font-weight:700}</style>
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><svg viewBox="0 0 35 28" fill="none" aria-hidden="true"><path d="M1 24 11 7l5 8L23 3l11 21H1Z" stroke="#d7dae0" stroke-width="1.25"/><path d="m8 24 8-9 7 9M19 10l3 3 3-3" stroke="#77777f"/></svg>ALPINE LABS</div><div class="environment">01 / Simulation Lab</div></div></header>
@@ -38,7 +38,7 @@ header{border-bottom:1px solid var(--line)}header .wrap{height:71px;display:flex
 <section class="panel" aria-labelledby="lag-title"><div class="top"><div><div class="micro">Telemetry / 01</div><h2 id="lag-title">Replication lag</h2></div><span class="badge">Rolling 60 s</span></div>
 <div class="chart-wrap"><svg id="chart" class="chart" role="img" aria-label="Line chart of the oldest pending write on each replica. The latest values are listed under Cluster topology."></svg></div>
 <ul class="legend" aria-label="Chart legend"><li><i style="background:#739CFF"></i>Zurich</li><li><i style="background:#76C6AD"></i>Frankfurt</li><li><i style="background:#B49AE8"></i>Amsterdam</li></ul></section>
-<section class="panel" aria-labelledby="cluster-title"><div class="top"><div><div class="micro">Topology / 02</div><h2 id="cluster-title">Cluster topology</h2></div><span class="badge">4 nodes</span></div><div id="nodes"></div></section>
+<section class="panel" aria-labelledby="cluster-title"><div class="top"><div><div class="micro">Topology / 02</div><h2 id="cluster-title">Cluster topology</h2></div><span class="badge">4 nodes</span></div><div class="topology-map"><svg id="topology-visual" viewBox="0 0 320 205" role="img" aria-label="Simulated primary and three replica connections"></svg><div class="topology-controls" aria-label="Inspect node"><button type="button" data-inspect="0" aria-pressed="true">GVA</button><button type="button" data-inspect="1" aria-pressed="false">ZRH</button><button type="button" data-inspect="2" aria-pressed="false">FRA</button><button type="button" data-inspect="3" aria-pressed="false">AMS</button></div><p class="topology-detail" id="topology-detail"></p></div><div id="nodes"></div></section>
 </div>
 <section class="panel events" aria-labelledby="event-title"><div class="top"><div><div class="micro">Replay / 03</div><h2 id="event-title">Event log</h2></div><span class="badge" id="elapsed">T+00:00</span></div><div id="events"></div></section>
 </section>
@@ -159,7 +159,38 @@ header{border-bottom:1px solid var(--line)}header .wrap{height:71px;display:flex
     });
     chart.innerHTML=markup;
   }
+  let inspected=0;
+  const inspectButtons=[...document.querySelectorAll('[data-inspect]')];
+  inspectButtons.forEach(button=>button.addEventListener('click',()=>{
+    inspected=Number(button.dataset.inspect);
+    inspectButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    topologyDraw();
+  }));
+  function topologyDraw(){
+    const palette=['#739CFF','#76C6AD','#B49AE8'];
+    const xs=[54,160,266];
+    const rack=(x,y,label,color,selected)=>'<g transform="translate('+x+' '+y+')"><path d="M-27 -18 L-15 -27 H27 L15 -18 Z" fill="#252529" stroke="'+color+'" class="topology-rack"/><path d="M15 -18 L27 -27 V16 L15 25 Z" fill="#18181b" stroke="'+color+'" class="topology-rack"/><rect x="-27" y="-18" width="42" height="43" rx="3" fill="#111114" stroke="'+color+'" stroke-width="'+(selected?2.5:1.2)+'"/>'+[-10,1,12].map(v=>'<rect x="-21" y="'+v+'" width="29" height="6" rx="2" fill="#29292e"/><circle cx="4" cy="'+(v+3)+'" r="1.5" fill="'+color+'"/>').join('')+'<text class="rack-label" x="0" y="39" text-anchor="middle">'+label+'</text></g>';
+    let html='';
+    s.replicas.forEach((rep,i)=>{
+      const down=s.mode==='outage'&&rep.id==='AMS', color=down?'#e3969e':rep.lag>=5000?'#efb681':palette[i];
+      const x=xs[i], path='M160 72 C160 96 '+x+' 91 '+x+' 122';
+      html+='<path class="topology-link" d="'+path+'" stroke="'+color+'" '+(down?'stroke-dasharray="4 6" opacity=".55"':'opacity=".8"')+'/>';
+      if(!down&&rep.throughput>0){
+        const p=((s.t/500+i*2)%10)/10,q=1-p;
+        const px=q*q*q*160+3*q*q*p*160+3*q*p*p*x+p*p*p*x;
+        const py=q*q*q*72+3*q*q*p*96+3*q*p*p*91+p*p*p*122;
+        html+='<circle cx="'+px+'" cy="'+py+'" r="3.5" fill="'+color+'"/>';
+      }
+      html+=rack(x,150,rep.id,color,inspected===i+1);
+      html+='<text x="'+x+'" y="203" text-anchor="middle">'+(down?'OFFLINE':rep.lag>=5000?'LAGGING':'ONLINE')+'</text>';
+    });
+    html+=rack(160,32,'GVA','#d7dae0',inspected===0);
+    $('topology-visual').innerHTML=html;
+    const n=M.nodes[inspected],rep=s.replicas[inspected-1];
+    $('topology-detail').textContent=n.city+' / '+n.role+' · '+(rep?((s.mode==='outage'&&rep.id==='AMS')?'Offline · ':'')+seconds(rep.lag)+' lag · '+nf.format(s.lsn-rep.applied)+' queued':'LSN '+nf.format(s.lsn)+' · '+nf.format(s.rate)+' writes/s');
+  }
   function render(){
+    topologyDraw();
     $('worst').textContent=seconds(Math.max(...s.replicas.map(r=>r.lag)));
     $('pending').textContent=nf.format(s.replicas.reduce((a,r)=>a+s.lsn-r.applied,0));
     $('rate').textContent=nf.format(s.rate);
