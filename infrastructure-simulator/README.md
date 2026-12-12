@@ -25,3 +25,26 @@ Run `node --test infrastructure-simulator/*.test.mjs` from the repository root. 
 
 ### Per-server metrics
 Each server card reports availability, active connections, cumulative routed and completed requests, share of routed requests, and configured routing weight. Completed requests equal routed minus active in this simulator. These are local action counts, not bandwidth, CPU utilization or measured latency.
+
+## Deterministic chaos experiment
+
+The `chaos.mjs` module runs an isolated, reproducible server-outage simulation. It is a **headless experiment**: it does not modify the browser dashboard, operating-system services, production servers, or network traffic. It has no external dependencies, timers, or network access.
+
+From the repository root, run:
+
+```bash
+node --input-type=module -e "import {simulateOutages} from './infrastructure-simulator/chaos.mjs'; const result = simulateOutages(['ZRH','FRA','AMS'], {seed:42, steps:100, failureProbability:0.1, recoverySteps:3}); console.log({availability:result.availability, availableSteps:result.availableSteps, events:result.samples.flatMap(s => s.events).length});"
+```
+
+`simulateOutages(serverIds, options)` accepts 1–256 unique, nonempty string IDs and these options:
+
+| Option | Default | Valid range | Meaning |
+| --- | --- | --- | --- |
+| `seed` | `1` | Integer 0–4294967295 | Seed of the deterministic pseudo-random generator. |
+| `steps` | `100` | Integer 1–10000 | Number of discrete simulation steps. |
+| `failureProbability` | `0.1` | Number 0–1 | Per-step failure chance for each currently online server. |
+| `recoverySteps` | `3` | Integer 1–10000 | Number of steps until a failed server returns. |
+
+The returned `samples` array contains `{step, online, events}` for every step. Each event has an `id` and a type of `offline` or `recovered`. `availableSteps` counts steps when **at least one server** is online; `availability` is that count divided by `steps`. This is **simulated cluster availability**, not a real service-level indicator. Recovery happens at the configured step; a recovered server is not immediately sampled for another failure on that same step. Failures whose recovery falls beyond the simulation horizon remain unresolved in the output.
+
+Run `node --test infrastructure-simulator/chaos.test.mjs` to verify deterministic behavior, boundary validation, availability accounting, and recovery semantics. To test all infrastructure modules, run `node --test infrastructure-simulator/*.test.mjs`.
