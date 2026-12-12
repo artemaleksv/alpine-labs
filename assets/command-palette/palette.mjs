@@ -3,7 +3,7 @@ const root=new URL('../../',import.meta.url);
 const dialog=document.createElement('dialog');
 dialog.className='command-palette';
 dialog.setAttribute('aria-labelledby','command-title');
-dialog.innerHTML='<h2 id="command-title">Find a tool</h2><label for="command-query">Search workspace</label><input id="command-query" autocomplete="off" placeholder="Search tools…"><p id="command-count" role="status"></p><div id="command-results"></div><button type="button" id="command-close">Close · Esc</button>';
+dialog.innerHTML='<div class="palette-heading"><div><span class="palette-eyebrow">ALPINE / LABS</span><h2 id="command-title">Find a tool.</h2></div><button type="button" id="command-close" aria-label="Close search">Esc</button></div><label for="command-query">Search workspace</label><input id="command-query" autocomplete="off" placeholder="Search tools…"><p id="command-count" role="status"></p><div id="command-results"></div><div class="palette-footer"><span>↑ ↓ Navigate</span><span>Enter Open</span></div>';
 document.body.append(dialog);
 const input=dialog.querySelector('input'), results=dialog.querySelector('#command-results');
 let previous;
@@ -12,10 +12,10 @@ function render(){
   results.replaceChildren(...matches.map(command=>{
     const a=document.createElement('a');
     a.href=new URL(command.path,root).href;
-    a.textContent=command.title;
+    const title=document.createElement('strong');title.textContent=command.title;const detail=document.createElement('small');detail.textContent=command.keywords;const copy=document.createElement('span');copy.append(title,detail);const arrow=document.createElement('span');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');a.append(copy,arrow);
     return a;
   }));
-  dialog.querySelector('#command-count').textContent=matches.length+' tools found';
+  dialog.querySelector('#command-count').textContent=matches.length+' tools found';if(!matches.length){const empty=document.createElement('p');empty.className='palette-empty';empty.textContent='No matching tools. Try replication, WAL or routing.';results.append(empty);}
 }
 function open(){if(dialog.open)return;previous=document.activeElement;input.value='';render();dialog.showModal();input.focus();}
 input.addEventListener('input',render);
