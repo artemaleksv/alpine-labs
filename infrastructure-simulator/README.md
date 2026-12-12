@@ -15,3 +15,9 @@ Run `node --test infrastructure-simulator/*.test.mjs` from the repository root t
 The dashboard records at most 48 simulated routing and completion actions in memory. Two accessible SVG charts show active connections and successful routes over the last ten recorded actions, with per-server cumulative route distribution. Counters update on routing, completion and reset; a routing-strategy change or offline toggle does not fabricate a request. These are action counts, not real requests per second or measured latency. Nothing is persisted or sent to a server.
 
 Run `node --test infrastructure-simulator/*.test.mjs` from the repository root to test the routing model, packet geometry, and chart calculations. No build dependencies are required.
+
+## Failure and recovery visualization
+
+Take a server offline with its server-card button to simulate an outage; restore it with the same control. The topology dims offline links, renders dashed paths and displays a brief incident pulse (suppressed by the system reduced-motion preference). Cluster health indicates healthy, degraded, or unavailable, and a capped in-memory log retains the last 24 offline/recovered events. The log uses simulation sequence numbers rather than invented timestamps. The balancer excludes offline nodes from **new** routing requests. Existing simulated connections are retained until explicitly completed; this demo does not claim that in-flight traffic has been retried or migrated. Reset clears incidents and restores every server.
+
+Run `node --test infrastructure-simulator/*.test.mjs` from the repository root. Incident model tests are in `incidents.test.mjs`.
