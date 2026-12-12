@@ -21,3 +21,7 @@ Run `node --test infrastructure-simulator/*.test.mjs` from the repository root t
 Take a server offline with its server-card button to simulate an outage; restore it with the same control. The topology dims offline links, renders dashed paths and displays a brief incident pulse (suppressed by the system reduced-motion preference). Cluster health indicates healthy, degraded, or unavailable, and a capped in-memory log retains the last 24 offline/recovered events. The log uses simulation sequence numbers rather than invented timestamps. The balancer excludes offline nodes from **new** routing requests. Existing simulated connections are retained until explicitly completed; this demo does not claim that in-flight traffic has been retried or migrated. Reset clears incidents and restores every server.
 
 Run `node --test infrastructure-simulator/*.test.mjs` from the repository root. Incident model tests are in `incidents.test.mjs`.
+
+
+### Per-server metrics
+Each server card reports availability, active connections, cumulative routed and completed requests, share of routed requests, and configured routing weight. Completed requests equal routed minus active in this simulator. These are local action counts, not bandwidth, CPU utilization or measured latency.

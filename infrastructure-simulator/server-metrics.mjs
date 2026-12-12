@@ -1,0 +1,1 @@
+export function serverMetrics(nodes,distribution){const counts=new Map(distribution.map(d=>[d.id,d.value]));const total=distribution.reduce((sum,d)=>sum+d.value,0);return nodes.map(n=>{const routed=counts.get(n.id)??0;return {id:n.id,online:n.online,active:n.connections,routed,completed:routed-n.connections,share:total?100*routed/total:0,weight:n.weight};});}
