@@ -13,9 +13,9 @@ header{border-bottom:1px solid var(--line)}header .wrap{height:71px;display:flex
 @media(max-width:850px){.wrap{width:calc(100% - 40px)}.layout{grid-template-columns:1fr}.contours{right:-250px;opacity:.43}.controls{align-items:flex-start;flex-direction:column;gap:10px}.chart{height:205px}}
 @media(max-width:520px){.wrap{width:calc(100% - 28px)}header .wrap{height:61px}.hero{padding:38px 0 26px}.contours{right:-345px;opacity:.38}.hero p{font-size:14px}.kpis{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px 13px}.controls{padding:10px}.scenario{gap:3px}.controls .micro{width:100%;margin:0 0 4px 2px}.controls button{padding:6px 9px}.event{gap:8px;padding:10px 12px;grid-template-columns:56px minmax(0,1fr) auto}.event .clock{letter-spacing:0}footer .wrap{flex-direction:column}.legend{gap:10px;font-size:9px}}
 .topology-map{padding:8px 14px 16px}.topology-map svg{display:block;width:100%;height:auto}.topology-map button{background:#111;border:1px solid #343434;border-radius:8px;color:var(--ink);padding:7px 9px;font:11px var(--mono)}.topology-map button[aria-pressed=true]{border-color:#739cff;color:#a8c0ff}.topology-controls{display:flex;gap:6px;flex-wrap:wrap}.topology-detail{min-height:48px;color:var(--muted);font:12px/1.5 var(--mono);margin:10px 0 0}.topology-link{fill:none;stroke-width:2.5;stroke-linecap:round}.topology-packet{fill:currentColor}.topology-rack{stroke-width:1.2}.topology-map svg text{font:10px var(--mono);fill:var(--muted)}.topology-map svg .rack-label{fill:var(--ink);font-weight:700}.history-inspector{border-top:1px solid var(--line);padding:14px 20px;display:grid;gap:10px}.history-inspector input{width:100%;accent-color:#739cff}.history-inspector output{font:12px var(--mono);color:var(--silver);overflow-wrap:anywhere}.history-inspector button{justify-self:start;background:#191919;color:var(--ink);border:1px solid #444;border-radius:6px;padding:7px 12px}.history-inspector label{font:11px var(--mono);color:var(--muted)}</style>
-</head>
+<link rel="stylesheet" href="../assets/navigation.css"><link rel="stylesheet" href="../assets/command-palette/palette.css"></head>
 <body>
-<header><div class="wrap"><div class="brand"><svg viewBox="0 0 35 28" fill="none" aria-hidden="true"><path d="M1 24 11 7l5 8L23 3l11 21H1Z" stroke="#d7dae0" stroke-width="1.25"/><path d="m8 24 8-9 7 9M19 10l3 3 3-3" stroke="#77777f"/></svg>ALPINE LABS</div><div class="environment">01 / Simulation Lab</div></div></header>
+<header class="alpine-header alpine-replica-header"><div class="wrap"><a class="brand" href="../"><svg viewBox="0 0 35 28" fill="none" aria-hidden="true"><path d="M1 24 11 7l5 8L23 3l11 21H1Z" stroke="#d7dae0" stroke-width="1.25"/><path d="m8 24 8-9 7 9M19 10l3 3 3-3" stroke="#77777f"/></svg>ALPINE LABS</a><nav class="alpine-nav" aria-label="Workspace navigation"><a href="../">Workspace</a><a href="../replica-observatory/" aria-current="page">Replica</a><a href="../wal-inspector/">WAL</a><a href="../infrastructure-simulator/">Infrastructure</a><a href="https://github.com/artemaleksv/alpine-labs" class="alpine-source">Source</a><button type="button" data-command-open aria-label="Search workspace">Search <kbd>Ctrl K</kbd></button></nav></div></header>
 <main class="wrap">
 <section class="hero">
 <svg class="contours" id="contours" viewBox="0 0 705 360" aria-hidden="true"></svg>
@@ -292,5 +292,5 @@ header{border-bottom:1px solid var(--line)}header .wrap{height:71px;display:flex
   setInterval(()=>{if(!paused){M.step(s);render()}},M.STEP);
 })();
 </script>
-</body>
+<script type="module" src="../assets/command-palette/palette.mjs"></script></body>
 </html>
