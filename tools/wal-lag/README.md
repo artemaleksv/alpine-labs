@@ -46,4 +46,4 @@ Pipe a JSON object into `node tools/wal-lag/index.mjs --json`. Supply a primary 
 printf '%s' '{"primary":"1/0","replicas":[{"name":"fra","lsn":"0/FFFFFFFF"}],"maxBytes":"1"}' | node tools/wal-lag/index.mjs --json
 ```
 
-Output and exit codes match the multiple-replica mode. Numeric thresholds are rejected to avoid precision loss.
+Output and exit codes match the multiple-replica mode. Numeric thresholds are rejected to avoid precision loss. The JSON input stream is capped at **1 MiB (1,048,576 UTF-8 bytes)**; larger payloads and malformed UTF-8 fail with exit code 2 and no JSON output. The limit is enforced while reading stdin, before parsing.

@@ -1,11 +1,27 @@
 import { parseLsn, formatLsn, diffLsn } from '../../packages/pg-lsn/index.js';
 
 const usage = 'Usage: node tools/wal-lag/index.mjs --json\n       node tools/wal-lag/index.mjs <primary-lsn> <replay-lsn> [--max-bytes <integer>]\n       node tools/wal-lag/index.mjs <primary-lsn> --replica <name=lsn> [--replica <name=lsn> ...] [--max-bytes <integer>]';
-import { readFileSync } from 'node:fs';
+import { readSync } from 'node:fs';
 const args = process.argv.slice(2);
 
+const MAX_JSON_INPUT_BYTES = 1024 * 1024;
+
+function readBoundedJson() {
+  const chunks = [];
+  const buffer = Buffer.allocUnsafe(64 * 1024);
+  let total = 0;
+  while (true) {
+    const count = readSync(0, buffer, 0, Math.min(buffer.length, MAX_JSON_INPUT_BYTES + 1 - total), null);
+    if (count === 0) break;
+    total += count;
+    if (total > MAX_JSON_INPUT_BYTES) throw new Error('JSON input exceeds the 1 MiB limit.');
+    chunks.push(Buffer.from(buffer.subarray(0, count)));
+  }
+  return new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks, total));
+}
+
 function jsonArgs() {
-  const input = JSON.parse(readFileSync(0, 'utf8'));
+  const input = JSON.parse(readBoundedJson());
   if (!input || typeof input !== 'object' || Array.isArray(input) || typeof input.primary !== 'string' || !Array.isArray(input.replicas) || input.replicas.length === 0) throw new Error('Expected primary and a nonempty replicas array.');
   const options = [input.primary];
   for (const sample of input.replicas) {
