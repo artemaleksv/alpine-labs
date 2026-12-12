@@ -24,3 +24,7 @@ The primary accepts writes in 500 ms batches. Each replica receives a copy with 
 ## Test
 
 Run `node --test model.test.cjs` from this directory. The tests execute the embedded model and exercise the pause, advance, reset, and replay controls.
+
+
+### Historical sample inspection
+Use the lag chart slider to inspect retained samples at 500 ms resolution. The cursor follows the latest sample by default; selecting a sample pins its simulation time until it leaves the rolling window, when the nearest retained sample is displayed. Follow latest restores live inspection. Reset and replay clear the selection. This does not rewind the simulation or change current topology and KPIs.
