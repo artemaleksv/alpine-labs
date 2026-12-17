@@ -52,3 +52,12 @@ Run `node --test infrastructure-simulator/chaos.test.mjs` to verify deterministi
 ### Browser experiment
 
 Open the dashboard through the local HTTP server, set the seed, step count (1–500), failure chance (0–100%), and recovery steps (1–500), then select Run experiment. The panel reports cluster availability, a discrete online-node chart, and the latest 24 events. Repeat the same inputs to reproduce the result. The experiment uses a separate three-node pool (ZRH, FRA, AMS).
+
+
+The infrastructure pull-request workflow runs the Node.js tests plus a Chromium smoke test at desktop and iPhone 13 emulated viewports. The browser test checks repeated experiments, forced failures, zero failures, bounded inputs and event history, routing-state isolation, horizontal overflow, and JavaScript errors. It uses Playwright solely as test tooling and does not deploy or contact any live service. To run locally with Node.js 24 and Google Chrome installed:
+
+```sh
+test_dir="$(mktemp -d)"
+npm install --prefix "$test_dir" --no-save --no-package-lock --ignore-scripts playwright@1.62.1
+NODE_PATH="$test_dir/node_modules" node infrastructure-simulator/browser-check.cjs
+```
