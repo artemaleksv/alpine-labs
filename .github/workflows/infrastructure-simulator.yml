@@ -1,0 +1,30 @@
+name: Infrastructure Simulator tests
+
+on:
+  pull_request:
+    paths:
+      - 'infrastructure-simulator/**'
+      - 'assets/**'
+      - '.github/workflows/infrastructure-simulator.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  infrastructure:
+    name: Infrastructure model and browser checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '24'
+      - name: Run infrastructure unit tests
+        run: node --test infrastructure-simulator/*.test.mjs
+      - name: Install pinned browser test runner
+        run: npm install --prefix "$RUNNER_TEMP/alpine-browser" --no-save --no-package-lock --ignore-scripts playwright@1.62.1
+      - name: Test interactive dashboard
+        run: NODE_PATH="$RUNNER_TEMP/alpine-browser/node_modules" node infrastructure-simulator/browser-check.cjs

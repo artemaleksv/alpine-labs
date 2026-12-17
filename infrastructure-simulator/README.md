@@ -28,7 +28,7 @@ Each server card reports availability, active connections, cumulative routed and
 
 ## Deterministic chaos experiment
 
-The `chaos.mjs` module runs an isolated, reproducible server-outage simulation. It is a **headless experiment**: it does not modify the browser dashboard, operating-system services, production servers, or network traffic. It has no external dependencies, timers, or network access.
+The `chaos.mjs` module runs an isolated, reproducible server-outage simulation. The browser dashboard exposes this experiment in a separate panel. It does not modify the routing simulation, operating-system services, production servers, or network traffic. It has no external dependencies, timers, or network access.
 
 From the repository root, run:
 
@@ -48,3 +48,16 @@ node --input-type=module -e "import {simulateOutages} from './infrastructure-sim
 The returned `samples` array contains `{step, online, events}` for every step. Each event has an `id` and a type of `offline` or `recovered`. `availableSteps` counts steps when **at least one server** is online; `availability` is that count divided by `steps`. This is **simulated cluster availability**, not a real service-level indicator. Recovery happens at the configured step; a recovered server is not immediately sampled for another failure on that same step. Failures whose recovery falls beyond the simulation horizon remain unresolved in the output.
 
 Run `node --test infrastructure-simulator/chaos.test.mjs` to verify deterministic behavior, boundary validation, availability accounting, and recovery semantics. To test all infrastructure modules, run `node --test infrastructure-simulator/*.test.mjs`.
+
+### Browser experiment
+
+Open the dashboard through the local HTTP server, set the seed, step count (1–500), failure chance (0–100%), and recovery steps (1–500), then select Run experiment. The panel reports cluster availability, a discrete online-node chart, and the latest 24 events. Repeat the same inputs to reproduce the result. The experiment uses a separate three-node pool (ZRH, FRA, AMS).
+
+
+The infrastructure pull-request workflow runs the Node.js tests plus a Chromium smoke test at desktop and iPhone 13 emulated viewports. The browser test checks repeated experiments, forced failures, zero failures, bounded inputs and event history, routing-state isolation, horizontal overflow, and JavaScript errors. It uses Playwright solely as test tooling and does not deploy or contact any live service. To run locally with Node.js 24 and Google Chrome installed:
+
+```sh
+test_dir="$(mktemp -d)"
+npm install --prefix "$test_dir" --no-save --no-package-lock --ignore-scripts playwright@1.62.1
+NODE_PATH="$test_dir/node_modules" node infrastructure-simulator/browser-check.cjs
+```
