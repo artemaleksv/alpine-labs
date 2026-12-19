@@ -12,6 +12,24 @@ Small, runnable experiments in PostgreSQL replication, distributed systems, and 
 
 **Try it in under a minute:** [download the single HTML file](https://github.com/artemaleksv/alpine-labs/raw/refs/heads/main/replica-observatory/index.html) (save the file if the browser shows its source), then open it locally. Or clone this repository and open `replica-observatory/index.html`.
 
+## Interactive experiments
+
+| Experiment | Purpose |
+| --- | --- |
+| [Replica Observatory](replica-observatory/) | Explore replication lag and recovery in an offline simulation. |
+| [WAL Inspector](wal-inspector/) | Compare PostgreSQL LSNs with exact 64-bit arithmetic, inspect logical WAL segments, and export JSON. |
+| [Infrastructure Simulator](infrastructure-simulator/) | Explore routing, traffic analytics, server outages, and reproducible chaos experiments. |
+
+To run the workspace locally, start a static HTTP server from the repository root:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8000/ in a browser. The HTTP server is needed for browser ES modules; no application backend or database is required.
+
+See the [infrastructure simulator documentation](infrastructure-simulator/README.md) for experiment parameters and browser regression checks.
+
 ## Packages
 
 | Package | What it does |
@@ -29,6 +47,8 @@ Small, runnable experiments in PostgreSQL replication, distributed systems, and 
 node --test replica-observatory/model.test.cjs
 npm --prefix packages/pg-lsn test
 node --test tools/wal-lag/index.test.mjs
+node --test wal-inspector/segments.test.mjs
+node --test infrastructure-simulator/*.test.mjs
 ```
 
 Alpine Labs is a personal engineering workspace, separate from the Montreux Alpine production site.
